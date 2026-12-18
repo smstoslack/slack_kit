@@ -10,7 +10,7 @@
       "type": "string"
     },
     "id": {
-      "desc": "item id",
+      "desc": "item id _Minimum length:_ `1`",
       "required": true,
       "type": "string"
     }
@@ -28,13 +28,13 @@
   },
   "rate_limit": {
     "label": "Tier 4: 100+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "datastore:read",
-        "url": "https://docs.slack.dev/reference/scopes/datastore.read"
+        "url": "https://docs.slack.dev/reference/scopes/datastore.read.md"
       }
     ]
   }

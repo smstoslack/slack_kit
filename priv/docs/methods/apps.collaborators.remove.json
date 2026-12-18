@@ -1,0 +1,41 @@
+{
+  "args": {
+    "app_id": {
+      "desc": "The ID of the app the user is a collaborator on.",
+      "required": true,
+      "type": "string"
+    },
+    "user_id": {
+      "desc": "The ID of the user to remove as a collaborator.",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Remove a collaborator from a managed app",
+  "errors": {
+    "app_not_found": "The given app cannot be found.",
+    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app.",
+    "cannot_abandon_app": "The last collaborator cannot be removed.",
+    "cannot_remove_collaborator": "User is unable to remove collaborator.",
+    "cannot_remove_manager_app_bot": "While the app is managed, only the manager app can remove its own bot user. This error is returned to any other caller, such as a configuration token.",
+    "cannot_remove_owner": "Unable to remove the given user.",
+    "user_not_found": "The given user cannot be found."
+  },
+  "rate_limit": {
+    "label": "Tier 1: 1+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      },
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ]
+  }
+}
+

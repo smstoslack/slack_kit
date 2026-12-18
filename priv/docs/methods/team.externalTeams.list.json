@@ -18,7 +18,7 @@
       "type": "integer"
     },
     "slack_connect_pref_filter": {
-      "desc": "Filters connected orgs by Slack Connect pref override(s). Value can be: `approved_orgs_only` `allow_sc_file_uploads` `profile_visibility` `away_team_sc_invite_permissions` `accept_sc_invites` `sc_mpdm_to_private` `require_sc_channel_for_sc_dm` `external_awareness_context_bar`",
+      "desc": "Filters connected orgs by Slack Connect pref override(s). Value can be: `approved_orgs_only` `allow_sc_file_uploads` `profile_visibility` `away_team_sc_invite_permissions` `accept_sc_invites` `sc_mpdm_to_private` `external_awareness_context_bar` _Acceptable values:_ `approved_orgs_only` `allow_sc_file_uploads` `profile_visibility` `away_team_sc_invite_permissions` `accept_sc_invites` `sc_mpdm_to_private` `external_awareness_context_bar` `interact_with_externally_owned_workflows` `external_teams_interact_with_locally_owned_workflows`",
       "required": false,
       "type": "array"
     },
@@ -49,17 +49,17 @@
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "conversations.connect:manage",
-        "url": "https://docs.slack.dev/reference/scopes/conversations.connect.manage"
+        "url": "https://docs.slack.dev/reference/scopes/conversations.connect.manage.md"
       },
       {
         "name": "team:read",
-        "url": "https://docs.slack.dev/reference/scopes/team.read"
+        "url": "https://docs.slack.dev/reference/scopes/team.read.md"
       }
     ]
   }

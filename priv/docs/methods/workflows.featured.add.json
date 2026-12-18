@@ -6,7 +6,7 @@
       "type": "string"
     },
     "trigger_ids": {
-      "desc": "Comma-separated array of trigger IDs to add; max 15",
+      "desc": "Comma-separated array of trigger IDs to add; max 15 _Minimum items:_ `1` _Maximum items:_ `15`",
       "example": "[\"Ft012345\", \"Ft012346\"]",
       "required": true,
       "type": "array"
@@ -14,25 +14,26 @@
   },
   "desc": "Add featured workflows to a channel.",
   "errors": {
+    "channel_not_found": "Channel not found.",
     "error_modifying_workflows": "Error modifying workflows",
     "method_not_supported": "Method not yet supported",
     "restricted_action": "User does not have access to this method."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "bookmarks:write",
-        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write"
+        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write.md"
       }
     ],
     "user": [
       {
         "name": "bookmarks:write",
-        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write"
+        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write.md"
       }
     ]
   }

@@ -88,6 +88,7 @@
     "invalid_attachments": "The attachments were invalid.",
     "invalid_blocks": "The blocks were invalid for the requesting user.",
     "invalid_blocks_format": "The `blocks` array is not a valid JSON object or doesn't match the Block Kit syntax.",
+    "invalid_channel_id": "Value passed for `channel` was not a valid channel ID.",
     "invalid_metadata_format": "Invalid metadata format provided",
     "invalid_metadata_schema": "Invalid metadata schema provided",
     "is_inactive": "The message cannot be edited within a frozen, archived or deleted channel.",
@@ -95,38 +96,40 @@
     "max_file_sharing_exceeded": "Exceeded max allowed files shared.",
     "message_limit_exceeded": "Members on this team are sending too many messages. For more details, see https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces.",
     "message_not_found": "No message exists with the requested timestamp.",
+    "message_truncated": "The `text` field of a message should have no more than 40,000 characters. We truncate really long messages.",
     "metadata_must_be_sent_from_app": "Message metadata can only be posted or updated using an app-level token",
     "metadata_too_large": "Metadata exceeds size limit",
     "msg_too_long": "Message text is too long. The `text` field cannot exceed 4,000 characters.",
     "no_dual_broadcast_content_update": "Can't broadcast an old reply and update the content at the same time.",
     "no_text": "No message text provided",
-    "posting_to_channel_denied": "The user does not have permission to share files in this channel.",
+    "posting_to_channel_denied": "Files and images, including attachments with `image_url` or `thumb_url` and `image` blocks (such as GIFs), can't be added to messages in this channel. Remove them and try again.",
     "slack_connect_blocked_file_type": "Files with certain extensions are blocked from being uploaded in all Slack Connect messages.",
     "slack_connect_canvas_sharing_blocked": "Admin has disabled sharing of canvas links in all Slack Connect messages.",
     "slack_connect_clip_sharing_blocked": "Admin has disabled Clip uploads in Slack Connect channels.",
     "slack_connect_file_link_sharing_blocked": "Admin has disabled Slack file sharing in all Slack Connect messages.",
     "slack_connect_file_upload_sharing_blocked": "Admin has disabled file uploads in all Slack Connect messages.",
+    "some_files_not_deleted": "Some files could not be deleted because the user does not have permission. These files remain attached to the message.",
     "streaming_state_conflict": "The message is currently streaming text and cannot be edited.",
     "team_not_found": "Team associated with the message and channel could not be found.",
     "too_many_attachments": "Too many attachments were provided with this message. A maximum of 100 attachments are allowed on a message.",
     "unable_to_share_files": "Sharing the files failed.",
-    "update_failed": "Internal update failure."
+    "update_failed": "Internal update failure. ### Warnings A successful response can also include these warnings. They don't stop the call from succeeding, but they flag something your app might need to handle. Warning Description"
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "chat:write",
-        "url": "https://docs.slack.dev/reference/scopes/chat.write"
+        "url": "https://docs.slack.dev/reference/scopes/chat.write.md"
       }
     ],
     "user": [
       {
         "name": "chat:write",
-        "url": "https://docs.slack.dev/reference/scopes/chat.write"
+        "url": "https://docs.slack.dev/reference/scopes/chat.write.md"
       }
     ]
   }

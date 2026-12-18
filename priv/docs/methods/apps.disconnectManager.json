@@ -1,0 +1,37 @@
+{
+  "args": {
+    "app_id": {
+      "desc": "The ID of the managed app to disconnect from its manager.",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control.",
+  "errors": {
+    "app_not_found": "The specified app was not found, has been deleted, or is not reachable from the calling token. These cases are deliberately indistinguishable.",
+    "app_not_managed": "The specified app is not currently managed by any manager app.",
+    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app. A manager app can only disconnect apps that it currently manages.",
+    "feature_not_enabled": "A bot token was used, but the bot token path is not enabled for the manager app's home team. Call this method with the manager app's user token instead.",
+    "invalid_app_id": "The provided app\\_id is not valid.",
+    "manager_app_not_found": "The calling token does not belong to a valid manager app."
+  },
+  "rate_limit": {
+    "label": "Tier 1: 1+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "bot": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ]
+  }
+}
+

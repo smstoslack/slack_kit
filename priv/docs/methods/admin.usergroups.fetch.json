@@ -1,0 +1,31 @@
+{
+  "args": {
+    "id": {
+      "desc": "ID of the usergroup to fetch",
+      "example": "S0604QSJC",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Fetch an organizational usergroup.",
+  "errors": {
+    "feature_not_enabled": "The Admin APIs feature is not enabled for this workspace.",
+    "invalid_usergroup": "A usergroup with the specified ID does not exist.",
+    "not_an_admin": "This method is only accessible by admins and owners of an Enterprise+ workspace.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access.",
+    "restricted_action": "The calling user is not allowed to view the specified usergroup."
+  },
+  "rate_limit": {
+    "label": "Tier 1: 1+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "admin.usergroups:read",
+        "url": "https://docs.slack.dev/reference/scopes/admin.usergroups.read.md"
+      }
+    ]
+  }
+}
+

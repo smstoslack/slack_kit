@@ -1,0 +1,53 @@
+{
+  "args": {
+    "date_due": {
+      "desc": "New due date as a Unix timestamp in seconds. Pass `0` to clear the due date: the to-do stays a to-do and keeps appearing in `todos.list`, just without a `date_due` (stored as `date_due` equal to `date_created`). Omit to leave the due date unchanged. _Minimum value:_ `0` _Maximum value:_ `4294967295`",
+      "required": false,
+      "type": "integer"
+    },
+    "date_snoozed_until": {
+      "desc": "Unix timestamp in seconds for when a snoozed to-do resurfaces. Required when `status` is `snoozed`. On its own, without a `status`, it re-snoozes an already snoozed to-do to a new time. Ignored when `status` is `pending` (which wakes the to-do) or `completed`. _Minimum value:_ `1` _Maximum value:_ `4294967295`. To snooze a to-do, set `status` to `snoozed` and pass `date_snoozed_until`.",
+      "required": false,
+      "type": "integer"
+    },
+    "status": {
+      "desc": "New status for the to-do. `snoozed` also requires `date_snoozed_until`. `pending` un-completes a completed to-do and wakes a snoozed one. Omit to leave the status unchanged. _Acceptable values:_ `pending` `completed` `snoozed`. To snooze a to-do, set `status` to `snoozed` and pass `date_snoozed_until`.",
+      "required": false,
+      "type": "string"
+    },
+    "title": {
+      "desc": "New plain-text title, up to 500 characters. Only a manual to-do (`source_type` of `manual`) carries a title of its own; a message- or file-sourced to-do takes its title from the source message or file, so passing `title` for one returns `title_not_editable`. Omit to leave the title unchanged. _Minimum length:_ `1` _Maximum length:_ `500`",
+      "required": false,
+      "type": "string"
+    },
+    "todo_id": {
+      "desc": "The to-do to update, as returned in the `id` field of an `todos.list` entry. _Minimum length:_ `1`",
+      "example": "bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual to-do. A Salesforce task to-do can only be snoozed or woken with this method.",
+  "errors": {
+    "date_snoozed_until_required": "`status` was set to `snoozed` without a `date_snoozed_until` to wake the to-do at.",
+    "feature_not_enabled": "The todos.update feature is not available for this workspace",
+    "invalid_todo_id": "Value passed for `todo_id` is not a well-formed to-do id. Pass an `id` returned by `todos.list`.",
+    "no_fields_to_update": "None of `status`, `title`, `date_due`, or `date_snoozed_until` was provided, so there is nothing to update.",
+    "salesforce_task_not_editable": "The to-do is a Salesforce task to-do (`source_type` of `salesforce_task`), and the call would complete or reopen it, change its due date, or retitle it. Its completion and due date are written back to the Task in Salesforce and its title is the Task's Subject, so only `date_snoozed_until`, `status` of `snoozed`, and `status` of `pending` on a to-do that isn't completed are accepted for it. Make other changes in Slack's To-dos or in Salesforce.",
+    "title_not_editable": "`title` was passed for a to-do whose title comes from its source. Only a manual to-do (`source_type` of `manual`) can be retitled; for a message- or file-sourced to-do, edit the source message or rename the file instead.",
+    "todo_not_found": "No to-do with that `todo_id` belongs to the authenticated user. It may have been deleted, or its source message or file may no longer be visible."
+  },
+  "rate_limit": {
+    "label": "Tier 3: 50+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "todos:write",
+        "url": "https://docs.slack.dev/reference/scopes/todos.write.md"
+      }
+    ]
+  }
+}
+

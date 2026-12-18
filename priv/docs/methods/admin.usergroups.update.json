@@ -1,0 +1,65 @@
+{
+  "args": {
+    "description": {
+      "desc": "The usergroup's purpose or description.",
+      "required": false,
+      "type": "string"
+    },
+    "handle": {
+      "desc": "The handle used for mentioning the group in a channel, must be unique.",
+      "required": false,
+      "type": "string"
+    },
+    "id": {
+      "desc": "ID of the usergroup to update",
+      "example": "S0604QSJC",
+      "required": true,
+      "type": "string"
+    },
+    "is_visible": {
+      "desc": "Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so `false` is rejected with `restricted_action`.",
+      "example": "true",
+      "required": false,
+      "type": "boolean"
+    },
+    "name": {
+      "desc": "The name of the group.",
+      "required": false,
+      "type": "string"
+    }
+  },
+  "desc": "Update one or more properties of an existing organizational usergroup.",
+  "errors": {
+    "bad_handle": "The handle specified is not valid. Handles must be lowercase, may only contain letters, numbers, periods, hyphens and underscores (no spaces, accented letters or other punctuation), and must start with a letter, number or hyphen.",
+    "cannot_modify_pref_after_creation": "This preference can only be set when the group is created and cannot be changed afterward.",
+    "description_too_long": "The description specified is longer than 140 characters.",
+    "empty_name": "The name specified is empty once invalid characters are removed.",
+    "feature_not_enabled": "The Admin APIs feature is not enabled for this workspace.",
+    "forbidden_handle": "The handle specified is not allowed (reserved handles such as `admins` or `owners` cannot be used).",
+    "forbidden_name": "The name specified is not allowed (reserved names such as `team admins` or `team owners` cannot be used).",
+    "handle_already_exists": "The handle specified is used by another usergroup or entity and cannot be updated.",
+    "handle_too_long": "The handle specified is longer than 100 characters.",
+    "invalid_usergroup": "A usergroup with the specified ID does not exist.",
+    "name_already_exists": "The name specified is used by another usergroup and cannot be updated.",
+    "name_too_long": "The name specified is longer than 100 characters.",
+    "not_an_admin": "This method is only accessible by admins and owners of an Enterprise+ workspace.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access.",
+    "restricted_action": "The calling user cannot modify the specified usergroup; the usergroup is managed by an identity provider (IdP), so its name cannot be changed through this API; the request tried to rename @admins or @owners; or the request tried to hide a usergroup on an Enterprise+ workspace.",
+    "too_many_usergroup_members_to_make_visible": "Tried to set the group to visible but the group has too many members",
+    "user_channel_limit_exceeded": "Adding these channels would cause one or more members to exceed their channel limit.",
+    "visible_group_needs_handle": "Tried to set the group to visible but did not provide a handle."
+  },
+  "rate_limit": {
+    "label": "Tier 1: 1+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "admin.usergroups:write",
+        "url": "https://docs.slack.dev/reference/scopes/admin.usergroups.write.md"
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,34 @@
+{
+  "args": {
+    "skill_set_id": {
+      "desc": "Skill set to delete. _Minimum length:_ `1` _Maximum length:_ `255`",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.",
+  "errors": {
+    "restricted_action": "The caller can't use skill sets or isn't allowed to delete this skill set.",
+    "skill_set_delete_failed": "Deleting the skill set or cleaning up its references failed. The skill set may already be deleted, so retrying can return `skill_set_not_found`.",
+    "skill_set_not_found": "The skill set doesn't exist or the caller can't see it."
+  },
+  "rate_limit": {
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "bot": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ]
+  }
+}
+

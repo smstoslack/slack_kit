@@ -14,25 +14,27 @@
   },
   "desc": "Convert a public channel to a private channel.",
   "errors": {
-    "channel_not_found": "The value passed for `channel` was invalid.",
+    "channel_not_found": "The value passed for `channel` was invalid. It is also returned when the channel belongs to a workspace other than the token's workspace and isn't shared with it.",
     "channel_type_not_supported": "The value passed for `channel` was a DM, MPDM, private, or the 'general' channel.",
+    "conversion_already_started": "The channel is already being converted, or members are being added to it. Try again shortly.",
     "could_not_convert_channel": "This channel could not be converted to private.",
     "default_org_wide_channel": "The default org-wide channel cannot be converted to private.",
     "external_channel_migrating": "This external channel is migrating, so it can't be converted to private.",
     "feature_not_enabled": "The provided token doesn't have access to this method.",
     "method_not_supported_for_channel_type": "This type of conversation cannot be used with this method.",
     "name_taken": "A private channel cannot be created with the given name.",
-    "restricted_action": "A workspace preference prevents the authenticated user from creating private channels."
+    "restricted_action": "A workspace preference prevents the authenticated user from creating private channels.",
+    "target_team_not_on_org": "The specified target\\_team is not part of the organization."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write.md"
       }
     ]
   }

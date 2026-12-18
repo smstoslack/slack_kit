@@ -23,17 +23,18 @@
     "feature_not_enabled": "The Admin APIs feature is not enabled for this team.",
     "invalid_value": "Value passed for the preferences are invalid",
     "not_an_admin": "The token provided is not associated with an org admin.",
-    "restricted_action": "A workspace preference prevents the authenticated user from archiving."
+    "restricted_action": "A workspace preference prevents the authenticated user from archiving.",
+    "target_team_not_on_org": "The specified target\\_team is not part of the organization."
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write.md"
       }
     ]
   }

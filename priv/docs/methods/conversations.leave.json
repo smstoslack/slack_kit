@@ -8,6 +8,7 @@
   "desc": "Leaves a conversation.",
   "errors": {
     "cant_leave_general": "Authenticated user cannot leave the general channel",
+    "cant_leave_permission_denied": "An admin setting doesn't let the authenticated user leave this conversation. An org or workspace admin can change who can leave channels.",
     "channel_not_found": "Value passed for `channel` was invalid.",
     "is_archived": "Channel has been archived.",
     "last_member": "The last member party to a channel cannot leave the channel. Someone else must join the channel before this user is permitted to exit.",
@@ -16,47 +17,47 @@
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "channels:manage",
-        "url": "https://docs.slack.dev/reference/scopes/channels.manage"
+        "url": "https://docs.slack.dev/reference/scopes/channels.manage.md"
       },
       {
         "name": "channels:write",
-        "url": "https://docs.slack.dev/reference/scopes/channels.write"
+        "url": "https://docs.slack.dev/reference/scopes/channels.write.md"
       },
       {
         "name": "groups:write",
-        "url": "https://docs.slack.dev/reference/scopes/groups.write"
+        "url": "https://docs.slack.dev/reference/scopes/groups.write.md"
       },
       {
         "name": "im:write",
-        "url": "https://docs.slack.dev/reference/scopes/im.write"
+        "url": "https://docs.slack.dev/reference/scopes/im.write.md"
       },
       {
         "name": "mpim:write",
-        "url": "https://docs.slack.dev/reference/scopes/mpim.write"
+        "url": "https://docs.slack.dev/reference/scopes/mpim.write.md"
       }
     ],
     "user": [
       {
         "name": "channels:write",
-        "url": "https://docs.slack.dev/reference/scopes/channels.write"
+        "url": "https://docs.slack.dev/reference/scopes/channels.write.md"
       },
       {
         "name": "groups:write",
-        "url": "https://docs.slack.dev/reference/scopes/groups.write"
+        "url": "https://docs.slack.dev/reference/scopes/groups.write.md"
       },
       {
         "name": "im:write",
-        "url": "https://docs.slack.dev/reference/scopes/im.write"
+        "url": "https://docs.slack.dev/reference/scopes/im.write.md"
       },
       {
         "name": "mpim:write",
-        "url": "https://docs.slack.dev/reference/scopes/mpim.write"
+        "url": "https://docs.slack.dev/reference/scopes/mpim.write.md"
       }
     ]
   }

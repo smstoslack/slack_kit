@@ -22,17 +22,18 @@
     "failed_to_fetch_active_team": "There are no active teams on the org and we need at least one.",
     "failed_to_rename_emoji": "The emoji could not be renamed.",
     "feature_not_enabled": "The Admin APIs feature is not enabled for this team.",
-    "not_an_admin": "This method is only accessible by org owners and Admins."
+    "not_an_admin": "This method is only accessible by org owners and Admins.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.teams:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.teams.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.teams.write.md"
       }
     ]
   }

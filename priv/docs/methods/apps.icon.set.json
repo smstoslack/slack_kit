@@ -9,30 +9,40 @@
       "required": false
     },
     "url": {
-      "desc": "URL of a publicly hosted image",
+      "desc": "URL of a publicly hosted image _Maximum length:_ `3000`",
       "required": false,
       "type": "string"
     }
   },
   "desc": "Sets the app icon",
   "errors": {
+    "app_edit_disabled": "The app cannot be edited.",
+    "app_not_owned_by_manager_app": "The call used a manager app's bot token, and the specified app is not managed by that manager app. A bot token can only set icons for apps the manager app manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager.",
     "error_bad_format": "Icon must be a valid image file.",
+    "icon_not_accessible": "The icon URL is not accessible or returned an error (e.g. 404 Not Found). Please verify the URL is publicly reachable and returns a valid image.",
     "invalid_app": "App does not exist.",
     "invalid_app_id": "App ID is not valid.",
     "invalid_icon_size": "Icon dimensions must be between 512x512px and 2000x2000px.",
     "invalid_parameters": "Only one of `URL` or `file` can be defined.",
     "missing_arguments": "One of `URL` or `file` must be provided.",
+    "restricted_action": "Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead.",
     "unable_to_open_file": "Error with file upload."
   },
   "rate_limit": {
-    "label": "Tier 1: 1+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
+    "bot": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ],
     "user": [
       {
         "name": "app_configurations:write",
-        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write"
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
       }
     ]
   }

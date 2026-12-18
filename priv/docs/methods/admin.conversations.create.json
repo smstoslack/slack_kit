@@ -39,18 +39,19 @@
     "name_taken": "A channel cannot be created with the given name.",
     "no_local_user_on_team": "The workspace provided had no users.",
     "restricted_action": "A workspace preference prevents the authenticated user from creating channels.",
+    "target_team_not_on_org": "The specified target\\_team is not part of the organization.",
     "team_id_or_org_required": "You must provide a `team_id` or set `org_wide` to `true`.",
     "team_not_found": "No workspace was found for the `team_id` provided."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write.md"
       }
     ]
   }

@@ -7,7 +7,7 @@
     },
     "url": {
       "desc": "The URL of a file to use as an image for the emoji. Square images under 128KB and with transparent backgrounds work best.",
-      "required": true,
+      "required": false,
       "type": "string"
     }
   },
@@ -29,18 +29,19 @@
     "feature_not_enabled": "The Admin APIs feature is not enabled for this team.",
     "no_image_uploaded": "No image data was provided.",
     "not_an_admin": "This method is only accessible by org owners and Admins.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access.",
     "resized_but_still_too_large": "The image is still too large after resizing.",
     "too_many_frames": "The image has too many frames."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.teams:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.teams.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.teams.write.md"
       }
     ]
   }

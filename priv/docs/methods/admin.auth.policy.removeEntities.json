@@ -1,7 +1,7 @@
 {
   "args": {
     "entity_ids": {
-      "desc": "Encoded IDs of the entities you'd like to remove from the policy.",
+      "desc": "Encoded IDs of the entities you'd like to remove from the policy. _Minimum items:_ `1` _Maximum items:_ `1000`",
       "example": "['U1234']",
       "required": true,
       "type": "array"
@@ -21,18 +21,19 @@
   "errors": {
     "entity_not_found": "At least one `entity_id` was not found",
     "feature_not_enabled": "This method is only available to Enterprise customers.",
+    "no_perms": "One or more of the users in `entity_ids` has a higher role than the calling user, so nothing was removed. Remove those users from `entity_ids`, or make the call as a user whose role is the same as or higher than theirs.",
     "not_an_admin": "This method is only accessible by Org Owners and Admins.",
     "policy_not_found": "The `policy_name` could not be found."
   },
   "rate_limit": {
     "label": "Tier 4: 100+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.users:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.users.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.users.write.md"
       }
     ]
   }

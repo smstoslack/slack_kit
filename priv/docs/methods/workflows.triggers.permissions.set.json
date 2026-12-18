@@ -42,7 +42,6 @@
     "connected_org_denied": "The workspace admin does not allow connected organizations to be named\\_entities.",
     "connected_team_denied": "The workspace admin does not allow connected teams to be named\\_entities.",
     "connected_user_denied": "The workspace admin does not allow connected users to be named\\_entities.",
-    "external_workspace_denied": "The channel selected is not on the workflow team.",
     "invalid_permission_type": "This function requires permission\\_type to be set as named\\_entities before adding users.",
     "named_entities_cannot_be_empty": "Must pass at least one valid named entity.",
     "no_valid_named_entities": "None of the provided named entities were valid",
@@ -58,13 +57,13 @@
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "triggers:write",
-        "url": "https://docs.slack.dev/reference/scopes/triggers.write"
+        "url": "https://docs.slack.dev/reference/scopes/triggers.write.md"
       }
     ]
   }

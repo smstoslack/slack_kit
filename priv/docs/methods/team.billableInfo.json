@@ -7,7 +7,7 @@
       "type": "string"
     },
     "limit": {
-      "desc": "The maximum number of items to return.",
+      "desc": "The maximum number of items to return. _Minimum value:_ `1` _Maximum value:_ `1000`",
       "example": "20",
       "required": false,
       "type": "integer"
@@ -30,13 +30,13 @@
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin",
-        "url": "https://docs.slack.dev/reference/scopes/admin"
+        "url": "https://docs.slack.dev/reference/scopes/admin.md"
       }
     ]
   }

@@ -23,7 +23,9 @@
   },
   "desc": "Approves a request to add an external user to a channel and sends them a Slack Connect invite",
   "errors": {
+    "cant_invite": "User cannot be invited to this channel.",
     "channel_not_found": "The provided channel was not found or the channel is no longer visible to the user who requested the invite.",
+    "feature_not_enabled": "The team's plan doesn't include admin approval of Slack Connect invitations.",
     "invite_already_approved": "This invite was already approved.",
     "invite_already_denied": "This invite was already denied.",
     "invite_expired": "This invite is expired.",
@@ -36,13 +38,13 @@
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "conversations.connect:manage",
-        "url": "https://docs.slack.dev/reference/scopes/conversations.connect.manage"
+        "url": "https://docs.slack.dev/reference/scopes/conversations.connect.manage.md"
       }
     ]
   }

@@ -12,8 +12,15 @@
       "required": false,
       "type": "string"
     },
+    "include_list": {
+      "desc": "Set to `true` to also return the parent `list` object, including its title, column schema, and total row count. Defaults to `false` to keep the response small.",
+      "example": "true",
+      "required": false,
+      "type": "boolean"
+    },
     "limit": {
-      "desc": "The maximum number of records to return.",
+      "default": "5000",
+      "desc": "The maximum number of records to return, up to the list row limit of 5000.",
       "example": "100",
       "required": false,
       "type": "integer"
@@ -23,6 +30,12 @@
       "example": "F12345678",
       "required": true,
       "type": "string"
+    },
+    "view_id": {
+      "desc": "ID of a view on the list, from `list_metadata.views`. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are left out, as they are from a view's count. Page with `cursor` as usual; a cursor from one view does not work for another or without `view_id`. Can't be combined with `archived`. Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.",
+      "example": "View0123ABCD",
+      "required": false,
+      "type": "string"
     }
   },
   "desc": "Get records from a List.",
@@ -31,23 +44,26 @@
     "invalid_cursor": "Value passed for `cursor` was not valid or is no longer valid.",
     "list_not_found": "The List was not found.",
     "team_not_found": "The team cannot be found.",
-    "user_not_found": "The user cannot be found."
+    "user_not_found": "The user cannot be found.",
+    "view_archived_not_supported": "`view_id` can't be combined with `archived`.",
+    "view_id_not_enabled": "Reading a view with `view_id` is not available to this user.",
+    "view_not_found": "The view was not found on this list."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "lists:read",
-        "url": "https://docs.slack.dev/reference/scopes/lists.read"
+        "url": "https://docs.slack.dev/reference/scopes/lists.read.md"
       }
     ],
     "user": [
       {
         "name": "lists:read",
-        "url": "https://docs.slack.dev/reference/scopes/lists.read"
+        "url": "https://docs.slack.dev/reference/scopes/lists.read.md"
       }
     ]
   }

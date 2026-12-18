@@ -1,0 +1,42 @@
+{
+  "args": {
+    "channel_id": {
+      "desc": "ID of the code channel to remove the view from.",
+      "required": true,
+      "type": "string"
+    },
+    "view_id": {
+      "desc": "Encoded channel tab ID of the view to remove, as returned by `agents.conversations.setView` or `agents.conversations.listViews`. The Code tab diff's ID is always `code`; a keyed diff's ID is its tab's ID. Provide exactly one of view\\_key or view\\_id. Identify the view by exactly one of `view_key` or `view_id`. The Code tab diff (a `diff` with no `view_key`) is removed only by its `view_id`, which is always `code`. A keyed diff (a `diff` with a `view_key`) is removed by its `view_key` or its `view_id`. Remove it by its `view_id`, or pass the canvas or list ID as the `view_key`.",
+      "required": false,
+      "type": "string"
+    },
+    "view_key": {
+      "desc": "Agent-assigned key of the view to remove. For a `canvas` or `list` view, pass the canvas or list ID. The Code tab diff has no `view_key`, so this never removes it. Provide exactly one of view\\_key or view\\_id. _Minimum length:_ `1` _Maximum length:_ `256`. Identify the view by exactly one of `view_key` or `view_id`. The Code tab diff (a `diff` with no `view_key`) is removed only by its `view_id`, which is always `code`. A keyed diff (a `diff` with a `view_key`) is removed by its `view_key` or its `view_id`. Remove it by its `view_id`, or pass the canvas or list ID as the `view_key`.",
+      "required": false,
+      "type": "string"
+    }
+  },
+  "desc": "Remove a view from a code channel.",
+  "errors": {
+    "ambiguous_view_key": "More than one view in the channel has this `view_key` (keys are unique only within a view type). Nothing was removed. Pass the view's `view_id` instead.",
+    "channel_not_found": "The specified channel does not correspond to a valid channel.",
+    "not_agent_channel": "The specified channel is not a code channel.",
+    "not_authorized": "The caller is not an authorized agent bot or member for this channel.",
+    "not_view_owner": "The view was created by a different agent bot; only its owner may remove it. Any of the channel's agent bots can remove the Code tab diff, a `canvas` or `list` view, or a view with no recorded owner.",
+    "view_not_found": "No agent view matches the supplied view\\_key or view\\_id in this channel.",
+    "view_remove_failed": "The view's tab or channel properties could not be updated. Safe to retry."
+  },
+  "rate_limit": {
+    "label": "Special rate limits apply.",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "bot": [
+      {
+        "name": "code_channels:manage",
+        "url": "https://docs.slack.dev/reference/scopes/code_channels.manage.md"
+      }
+    ]
+  }
+}
+

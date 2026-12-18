@@ -1,0 +1,64 @@
+{
+  "args": {
+    "app_id": {
+      "desc": "Encoded ID of the managed app to configure",
+      "required": true
+    },
+    "permissions": {
+      "desc": "Who can interact with the app. Use everyone to allow all members, app\\_owner to restrict access to the app's owner, or specific\\_users to allow only the members and user groups you list in user\\_ids and usergroup\\_ids. _Acceptable values:_ `everyone` `app_owner` `specific_users`",
+      "example": "everyone",
+      "required": true,
+      "type": "string"
+    },
+    "user_ids": {
+      "desc": "The members who may interact with the app. With specific\\_users, pass user\\_ids, usergroup\\_ids, or both; neither is allowed with any other value. The lists don't include the app's owner unless you list them. user\\_ids and usergroup\\_ids together may hold at most 200 entries. _Maximum items:_ `200`. `specific_users` lets only the members in `user_ids`, and the members of the user groups in `usergroup_ids`, interact with it.",
+      "example": "[\"U00000001\", \"U00000002\"]",
+      "required": false,
+      "type": "array"
+    },
+    "usergroup_ids": {
+      "desc": "The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with specific\\_users, alongside or instead of user\\_ids, and only in Enterprise orgs. _Maximum items:_ `200`. `specific_users` lets only the members in `user_ids`, and the members of the user groups in `usergroup_ids`, interact with it.",
+      "example": "[\"S00000001\", \"S00000002\"]",
+      "required": false,
+      "type": "array"
+    }
+  },
+  "desc": "Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.",
+  "errors": {
+    "acl_already_set": "The app already has different permissions, for example ones an admin set. This method doesn't change existing permissions, so no change was applied. A call that would set exactly the stored permissions returns ok.",
+    "app_acl_write_failed": "A temporary database error prevented the permission change from being saved. No change was applied. Retry the request.",
+    "app_not_found": "This app does not exist, was deleted, or is not in the token's organization.",
+    "app_not_managed": "The specified app is not currently managed by any manager app.",
+    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app. A manager app can only set permissions for apps it currently manages, whether it created them or connected them with apps.connectManager.",
+    "app_owner_not_found": "The app's owner could not be resolved, so app\\_owner cannot be applied.",
+    "enterprise_only_feature": "App permissions are only available on Enterprise Grid plans. Upgrade the app's org to configure who can interact with it.",
+    "feature_not_enabled": "This method is not enabled for the manager app's organization, bot tokens are not enabled for it, or permissions is specific\\_users and the organization doesn't support it yet.",
+    "manager_app_not_eligible": "The manager app the token was issued to is not eligible to configure app permissions, for example because it no longer has `app_configurations:write` in its configuration.",
+    "named_entities_not_allowed": "user\\_ids or usergroup\\_ids were passed, but permissions is not specific\\_users, or usergroup\\_ids were passed for an app outside an Enterprise org. Only specific\\_users accepts lists of users and user groups, and only Enterprise orgs accept user groups.",
+    "named_entities_read_untrustworthy": "The app's current member list couldn't be read reliably, so no change was applied. Retry the request.",
+    "named_entities_required": "permissions is specific\\_users, but neither user\\_ids nor usergroup\\_ids holds any entries.",
+    "readback_failed": "The permissions were saved, but reading them back failed. Call the method again to see the current permissions.",
+    "too_many_named_entities": "user\\_ids and usergroup\\_ids together hold more than 200 entries.",
+    "user_not_found": "One or more of the user\\_ids is not an active member the caller can see in the app's organization. Members of any workspace in the organization can be listed, not only members of the workspace the token was issued for. A retry is checked the same way, so a retry that lists a user who has been deactivated since the first call returns this error rather than ok.",
+    "usergroup_not_found": "One or more of the usergroup\\_ids is not an active org-level or IdP-synced user group in the app's organization. A retry is checked the same way, so a retry that lists a user group that has been deleted since the first call returns this error rather than ok."
+  },
+  "rate_limit": {
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "bot": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ]
+  }
+}
+

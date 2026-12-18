@@ -1,0 +1,34 @@
+{
+  "args": {
+    "app_id": {
+      "desc": "The ID of the app to connect to the calling manager app.",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.",
+  "errors": {
+    "app_already_managed": "The specified app is already managed by the calling manager app.",
+    "app_managed_by_other_manager_app": "The specified app was created by, or is currently managed by, a different manager app. An app can only be connected to the manager app it already belongs to.",
+    "app_not_eligible": "The specified app cannot be managed by a manager app. Refer to eligibility for which apps qualify.",
+    "app_not_found": "The specified app was not found, has been deleted, is not reachable from the calling token, or the calling user is not an owner of it. These cases are deliberately indistinguishable.",
+    "invalid_app_id": "The provided app\\_id is not valid.",
+    "invalid_manager_app": "The calling app is not a valid manager app.",
+    "managed_app_limit_reached": "The calling manager app already manages the maximum number of apps allowed in this org.",
+    "manager_app_not_found": "The calling token does not belong to an app.",
+    "manager_app_outside_org": "The calling token is for an org other than the manager app's own. A manager app can only connect apps in the org it was developed in."
+  },
+  "rate_limit": {
+    "label": "Tier 1: 1+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ]
+  }
+}
+

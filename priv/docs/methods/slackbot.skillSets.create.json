@@ -1,0 +1,41 @@
+{
+  "args": {
+    "description": {
+      "desc": "What the skill set is for. Max 2,000 characters.",
+      "required": false,
+      "type": "string"
+    },
+    "display_name": {
+      "desc": "Human-readable label, 1 to 255 characters. Not unique.",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.",
+  "errors": {
+    "description_too_long": "`description` is longer than 2,000 characters.",
+    "display_name_required": "`display_name` is empty or blank.",
+    "display_name_too_long": "`display_name` is longer than 255 characters.",
+    "restricted_action": "The caller isn't allowed to create skill sets.",
+    "skill_set_creation_failed": "The skill set couldn't be created, or the caller couldn't be given access to it. The skill set may already exist, so retrying can create a duplicate."
+  },
+  "rate_limit": {
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "bot": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ]
+  }
+}
+

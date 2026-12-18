@@ -8,27 +8,29 @@
   },
   "desc": "Joins an existing conversation.",
   "errors": {
+    "app_cannot_join_channel": "This app cannot join this channel.",
     "channel_is_limited_access": "The user has no access to the channel. This is only applicable to private Salesforce record channels.",
     "channel_not_found": "Value passed for `channel` was invalid.",
     "is_archived": "Channel has been archived.",
     "method_not_supported_for_channel_type": "This type of conversation cannot be used with this method.",
+    "not_workspace_member": "User doesn't belong to the workspace this channel is in.",
     "too_many_members": "The membership in the channel has exceeded our maximum member limit. No more users can join the channel."
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "channels:join",
-        "url": "https://docs.slack.dev/reference/scopes/channels.join"
+        "url": "https://docs.slack.dev/reference/scopes/channels.join.md"
       }
     ],
     "user": [
       {
         "name": "channels:write",
-        "url": "https://docs.slack.dev/reference/scopes/channels.write"
+        "url": "https://docs.slack.dev/reference/scopes/channels.write.md"
       }
     ]
   }

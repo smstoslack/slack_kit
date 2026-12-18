@@ -1,0 +1,40 @@
+{
+  "args": {
+    "app_id": {
+      "desc": "The ID of the app to add the collaborator to.",
+      "required": true,
+      "type": "string"
+    },
+    "user_id": {
+      "desc": "The ID of the user to add as a collaborator.",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Add a collaborator to a managed app",
+  "errors": {
+    "app_edit_disabled": "The app cannot be edited.",
+    "app_not_found": "The given app cannot be found.",
+    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app.",
+    "cannot_add_collaborator": "Unable to add the given user as a collaborator for this app.",
+    "user_already_collaborator": "The user is already a collaborator for this app.",
+    "user_not_found": "The given user cannot be found."
+  },
+  "rate_limit": {
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      },
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ]
+  }
+}
+

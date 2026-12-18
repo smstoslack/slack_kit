@@ -10,29 +10,49 @@
       "type": "string"
     }
   },
-  "desc": "Update an app from an app manifest",
+  "desc": "Update an app from an app manifest. When called with a manager app token, this method can only update apps the manager app manages.",
   "errors": {
+    "app_edit_disabled": "The app cannot be edited.",
     "app_not_eligible": "The specified app is not eligible for this API.",
-    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app.",
-    "dynamic_client_registration_failed": "Dynamic client registration failed for an MCP server that requires OAuth authentication.",
+    "app_not_found": "The specified app was not found or has been deleted.",
+    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app. A manager app can only update apps it manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager. It cannot modify apps managed by other manager apps or apps it doesn't manage, even if the same user owns both.",
+    "dynamic_client_registration_failed": "Dynamic Client Registration failed for an MCP server or A2A agent that requires OAuth authentication.",
     "dynamic_client_registration_invalid_redirect_uri": "The remote server rejected Slack's redirect URI during Dynamic Client Registration. The server must allowlist https://oauth2.slack.com/external/auth/callback as a valid redirect URI.",
-    "dynamic_client_registration_invalid_response": "The MCP server returned an invalid response during Dynamic Client Registration.",
-    "dynamic_client_registration_missing_oauth_endpoints": "The MCP server's OAuth metadata is missing a required authorization or token endpoint.",
-    "dynamic_client_registration_not_supported": "The MCP server's OAuth metadata does not include a registration endpoint. The server may not support Dynamic Client Registration.",
-    "dynamic_client_registration_rejected": "The MCP server rejected the Dynamic Client Registration request.",
+    "dynamic_client_registration_invalid_response": "The MCP server or A2A agent returned an invalid response during Dynamic Client Registration.",
+    "dynamic_client_registration_missing_oauth_endpoints": "The OAuth metadata of the MCP server or A2A agent is missing a required authorization or token endpoint.",
+    "dynamic_client_registration_not_supported": "The OAuth metadata of the MCP server or A2A agent does not include a registration endpoint. The server may not support Dynamic Client Registration. For an A2A agent, set `a2a.auth_type` to `manual_auth` and name the provider users sign in with in `a2a.auth_provider_key`.",
+    "dynamic_client_registration_rejected": "The MCP server or A2A agent rejected the Dynamic Client Registration request.",
     "failed_adding_collaborator": "Failed writing a collaborator record for this new app",
     "failed_creating_app": "Failed to create the app model",
     "failed_datastore_operation": "Failed while managing datastore infrastructure",
     "invalid_app": "An app created from the provided manifest would not be valid.",
     "invalid_app_id": "The app id passed is invalid.",
-    "invalid_manifest": "The provided manifest file does not validate against schema.",
-    "oauth_metadata_not_found": "Could not discover OAuth metadata for the MCP server. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint.",
+    "invalid_manifest": "The provided manifest file does not validate against schema. For an app with an `a2a` section, it's also returned when Slack can't read or use the agent card the manifest points to; the `errors` entry's `message` says why.",
+    "oauth_metadata_not_found": "Could not discover OAuth metadata for the MCP server or A2A agent. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint.",
+    "restricted_action": "Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead.",
     "unknown_method": "Unknown method"
   },
   "rate_limit": {
-    "label": "Tier 1: 1+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
-  "scopes": {}
+  "scopes": {
+    "bot": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      },
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ]
+  }
 }
 

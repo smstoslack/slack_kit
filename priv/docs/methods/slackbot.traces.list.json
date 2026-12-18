@@ -1,0 +1,47 @@
+{
+  "args": {
+    "cursor": {
+      "desc": "Set `cursor` to `next_cursor` returned by the previous call to get the next page.",
+      "required": false,
+      "type": "string"
+    },
+    "limit": {
+      "default": "500",
+      "desc": "Maximum number of spans to return. Must be between 1 and 1,000 both inclusive. A trace's spans can be split across pages; OTel tools join them by `traceId`.",
+      "required": false,
+      "type": "integer"
+    },
+    "since": {
+      "desc": "Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later pages with a `cursor` keep the same `since`. _Minimum value:_ `0` _Maximum value:_ `9999999999`",
+      "required": true,
+      "type": "integer"
+    },
+    "until": {
+      "desc": "End of the window in unix seconds, included. _Minimum value:_ `0` _Maximum value:_ `9999999999`",
+      "required": true,
+      "type": "integer"
+    }
+  },
+  "desc": "List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept. Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a gap of a day or more between `until` and now.",
+  "errors": {
+    "feature_not_enabled": "This method is not enabled for this org.",
+    "invalid_cursor": "Value passed for `cursor` was not valid.",
+    "invalid_time_range": "`since` is after `until`.",
+    "not_allowed_by_admin": "An org admin has not turned on API access to Slackbot feedback and traces in Slackbot settings.",
+    "restricted_action": "The caller is not an org owner.",
+    "time_range_out_of_retention": "`since` is older than 30 days. Traces older than 30 days are deleted."
+  },
+  "rate_limit": {
+    "label": "Tier 3: 50+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "slackbot.metrics:read",
+        "url": "https://docs.slack.dev/reference/scopes/slackbot.metrics.read.md"
+      }
+    ]
+  }
+}
+

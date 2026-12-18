@@ -21,47 +21,48 @@
   "desc": "Retrieve information about a conversation.",
   "errors": {
     "channel_is_limited_access": "The user has no access to the channel. Only applicable to Salesforce limited access channels.",
-    "channel_not_found": "Value passed for `channel` was invalid."
+    "channel_not_found": "Value passed for `channel` was invalid.",
+    "external_channel_migrating": "The channel is externally shared and is being migrated. Try again later."
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "channels:read",
-        "url": "https://docs.slack.dev/reference/scopes/channels.read"
+        "url": "https://docs.slack.dev/reference/scopes/channels.read.md"
       },
       {
         "name": "groups:read",
-        "url": "https://docs.slack.dev/reference/scopes/groups.read"
+        "url": "https://docs.slack.dev/reference/scopes/groups.read.md"
       },
       {
         "name": "im:read",
-        "url": "https://docs.slack.dev/reference/scopes/im.read"
+        "url": "https://docs.slack.dev/reference/scopes/im.read.md"
       },
       {
         "name": "mpim:read",
-        "url": "https://docs.slack.dev/reference/scopes/mpim.read"
+        "url": "https://docs.slack.dev/reference/scopes/mpim.read.md"
       }
     ],
     "user": [
       {
         "name": "channels:read",
-        "url": "https://docs.slack.dev/reference/scopes/channels.read"
+        "url": "https://docs.slack.dev/reference/scopes/channels.read.md"
       },
       {
         "name": "groups:read",
-        "url": "https://docs.slack.dev/reference/scopes/groups.read"
+        "url": "https://docs.slack.dev/reference/scopes/groups.read.md"
       },
       {
         "name": "im:read",
-        "url": "https://docs.slack.dev/reference/scopes/im.read"
+        "url": "https://docs.slack.dev/reference/scopes/im.read.md"
       },
       {
         "name": "mpim:read",
-        "url": "https://docs.slack.dev/reference/scopes/mpim.read"
+        "url": "https://docs.slack.dev/reference/scopes/mpim.read.md"
       }
     ]
   }
