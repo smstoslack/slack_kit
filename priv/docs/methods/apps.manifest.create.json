@@ -1,5 +1,10 @@
 {
   "args": {
+    "generate_app_token": {
+      "desc": "Set to `true` to also return an app-level token for the new app in `app_token`, so you can receive its events and interactions over Socket Mode. The manifest must set `settings.socket_mode_enabled` to `true`, or the call returns `socket_mode_not_enabled`.",
+      "required": false,
+      "type": "boolean"
+    },
     "manifest": {
       "desc": "A JSON app manifest encoded as a string. This manifest **must** use a valid app manifest schema - read our guide to creating one.",
       "required": true,
@@ -13,29 +18,43 @@
   },
   "desc": "Create an app from an app manifest.",
   "errors": {
-    "dynamic_client_registration_failed": "Dynamic client registration failed for an MCP server that requires OAuth authentication.",
+    "dynamic_client_registration_failed": "Dynamic Client Registration failed for an MCP server or A2A agent that requires OAuth authentication.",
     "dynamic_client_registration_invalid_redirect_uri": "The remote server rejected Slack's redirect URI during Dynamic Client Registration. The server must allowlist https://oauth2.slack.com/external/auth/callback as a valid redirect URI.",
-    "dynamic_client_registration_invalid_response": "The MCP server returned an invalid response during Dynamic Client Registration.",
-    "dynamic_client_registration_missing_oauth_endpoints": "The MCP server's OAuth metadata is missing a required authorization or token endpoint.",
-    "dynamic_client_registration_not_supported": "The MCP server's OAuth metadata does not include a registration endpoint. The server may not support Dynamic Client Registration.",
-    "dynamic_client_registration_rejected": "The MCP server rejected the Dynamic Client Registration request.",
+    "dynamic_client_registration_invalid_response": "The MCP server or A2A agent returned an invalid response during Dynamic Client Registration.",
+    "dynamic_client_registration_missing_oauth_endpoints": "The OAuth metadata of the MCP server or A2A agent is missing a required authorization or token endpoint.",
+    "dynamic_client_registration_not_supported": "The OAuth metadata of the MCP server or A2A agent does not include a registration endpoint. The server may not support Dynamic Client Registration. For an A2A agent, set `a2a.auth_type` to `manual_auth` and name the provider users sign in with in `a2a.auth_provider_key`.",
+    "dynamic_client_registration_rejected": "The MCP server or A2A agent rejected the Dynamic Client Registration request.",
     "failed_adding_collaborator": "Failed writing a collaborator record for this new app",
     "failed_creating_app": "Failed to create the app model",
     "failed_datastore_operation": "Failed while managing datastore infrastructure",
     "failed_generating_app_token": "App level token failed to generate.",
+    "feature_not_enabled": "The required feature is not enabled for this workspace.",
     "invalid_app": "An app created from the provided manifest would not be valid.",
-    "invalid_manifest": "The provided manifest file does not validate against schema. Consult the additional errors field to locate specific issues.",
+    "invalid_manager_app": "The calling app is not enrolled as a manager app. Ensure the app has `app_configurations:write` in its configured scopes and its home team has manager app support enabled.",
+    "invalid_manifest": "The provided manifest file does not validate against schema. Consult the additional errors field to locate specific issues. For an app with an `a2a` section, it's also returned when Slack can't read or use the agent card the manifest points to; the `errors` entry's `message` says why.",
     "invalid_team_id": "The provided team ID is not valid",
     "managed_app_limit_reached": "The manager app has reached the maximum number of managed apps it can create.",
     "not_in_team": "Cannot create an app in a team that user is not a member of",
-    "oauth_metadata_not_found": "Could not discover OAuth metadata for the MCP server. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint.",
-    "socket_mode_not_enabled": "Socket mode is not enabled in manifest.",
+    "oauth_metadata_not_found": "Could not discover OAuth metadata for the MCP server or A2A agent. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint.",
+    "restricted_action": "Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead.",
+    "socket_mode_not_enabled": "`generate_app_token` is `true`, but the manifest doesn't set `settings.socket_mode_enabled` to `true`.",
     "unknown_method": "Unknown method"
   },
   "rate_limit": {
-    "label": "Tier 1: 1+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
-  "scopes": {}
+  "scopes": {
+    "user": [
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      },
+      {
+        "name": "app_configurations:write",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.write.md"
+      }
+    ]
+  }
 }
 

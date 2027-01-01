@@ -6,7 +6,7 @@
       "type": "string"
     },
     "channel_id": {
-      "desc": "Channel to add bookmark in. Required for public channels. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `url`:",
+      "desc": "Channel to add bookmark in. Required for public channels. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `link`:. To create one, pass `channel_id`, `title`, and `type=local_folder`, with no `link`:",
       "required": false,
       "type": "string"
     },
@@ -21,22 +21,22 @@
       "type": "string"
     },
     "link": {
-      "desc": "Link to bookmark. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `url`:",
+      "desc": "Link to bookmark. _Maximum length:_ `2048`. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `link`:. To create one, pass `channel_id`, `title`, and `type=local_folder`, with no `link`:",
       "required": false,
       "type": "string"
     },
     "parent_id": {
-      "desc": "Id of this bookmark's parent",
+      "desc": "ID of the folder to add this link to. Must be a `local_folder` bookmark.",
       "required": false,
       "type": "string"
     },
     "title": {
-      "desc": "Title for the bookmark. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `url`:",
+      "desc": "Title for the bookmark. _Maximum length:_ `256`. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `link`:. To create one, pass `channel_id`, `title`, and `type=local_folder`, with no `link`:",
       "required": true,
       "type": "string"
     },
     "type": {
-      "desc": "Type of the bookmark i.e link. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `url`:",
+      "desc": "Type of the bookmark: `link`, or `local_folder` to create a folder. Bookmarking a `link` requires: `channel_id`, `title`, `type`, and a `link`:",
       "required": true,
       "type": "string"
     }
@@ -48,6 +48,8 @@
     "channel_not_found": "Channel cannot be found.",
     "file_already_added": "The file has already been added to the folder.",
     "file_not_found": "File cannot be found.",
+    "found_existing_app": "Found an existing bookmark with the same app\\_action\\_id for this channel.",
+    "found_existing_shortcut": "Found an existing bookmark with the same shortcut\\_id for this channel.",
     "invalid_app_action_type": "App action type is not valid.",
     "invalid_bookmark_type": "Bookmark type is not valid.",
     "invalid_child_type": "Child type is not valid.",
@@ -56,32 +58,32 @@
     "invalid_link": "Invalid link, link should begin with either http:// or https://.",
     "invalid_parent_type": "Parent type is not valid.",
     "invalid_shortcut_type": "Shortcut type is not valid.",
-    "not_implemented": "bookmarking not available for the user.",
     "parent_bookmark_disabled": "Parent bookmark feature flag is off.",
     "parent_with_link": "Parent bookmark should not have link.",
     "permission_denied": "No permission to perform this operation.",
+    "restricted_action": "Members from an external organization cannot add workflow bookmarks to this channel.",
     "slack_connect_blocked_file_type": "Files with certain extensions are blocked from being uploaded in all Slack Connect communications",
     "slack_connect_clip_sharing_blocked": "Admin has disabled Clip sharing in Slack Connect channels",
     "slack_connect_file_upload_sharing_blocked": "Admin has disabled File uploads in all Slack Connect communications",
     "too_many_bookmarks": "Bookmark limit reached for channel.",
     "too_many_requests": "Too many concurrent requests. Please retry.",
-    "too_many_tabs": "tab limit reached for channel."
+    "too_many_tabs": "The channel has reached its limit of 15 tabs. Each folder takes one tab."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "bookmarks:write",
-        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write"
+        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write.md"
       }
     ],
     "user": [
       {
         "name": "bookmarks:write",
-        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write"
+        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write.md"
       }
     ]
   }

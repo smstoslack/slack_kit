@@ -15,8 +15,10 @@
   "errors": {
     "cannot_kick_home_team": "The originating workspace cannot be kicked from the channel.",
     "cannot_kick_team": "Only the originating workspace for a connected channel may remove other workspaces from the channel.",
-    "channel_not_found": "The value passed for `channel_id` was invalid.",
+    "channel_not_found": "The value passed for `channel_id` was invalid. It is also returned when the channel belongs to a workspace other than the token's workspace and isn't shared with it.",
     "channel_type_not_supported": "The value passed for `channel_id` was an MPDM, DM, or the 'general' channel.",
+    "default_org_wide_channel": "The channel is a default org-wide channel, which isn't supported by this method.",
+    "external_channel_migrating": "The channel is an externally shared channel that is currently being migrated.",
     "feature_not_enabled": "The token provided does not have access to this method.",
     "leaving_team_not_in_channel": "The workspace being removed is not connected to the channel.",
     "leaving_team_required": "There are more than two teams in the channel—you must supplied a `leaving_team_id` parameter.",
@@ -25,17 +27,18 @@
     "not_an_enterprise": "This endpoint can only be called for an Enterprise organization.",
     "not_supported": "The passed `channel_id` was a DM, MPDM, or the 'general' channel.",
     "restricted_action": "A workspace preference prevents the authenticated user from disconnecting a channel.",
+    "target_team_not_on_org": "The specified target\\_team is not part of the organization.",
     "team_not_found": "At least one of the supplied `leaving_team_ids` are invalid."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write.md"
       }
     ]
   }

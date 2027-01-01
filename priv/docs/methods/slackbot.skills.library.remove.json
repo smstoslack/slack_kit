@@ -1,0 +1,42 @@
+{
+  "args": {
+    "app_id": {
+      "desc": "Encoded ID of an agent app. Turns the skill off for that agent only, leaving the caller's own library unchanged. A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass `app_id`.",
+      "required": false,
+      "type": "string"
+    },
+    "skill_id": {
+      "desc": "Skill to turn off for the caller. _Minimum length:_ `1` _Maximum length:_ `255`",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Turns a skill off in the caller's personal library.",
+  "errors": {
+    "app_id_mismatch": "The token belongs to a different app than `app_id`. An app can only read or change its own agent skills.",
+    "app_not_agent": "The `app_id` app isn't an agent app.",
+    "app_not_found": "The `app_id` app doesn't exist, was deleted, or isn't installed where the caller can use it.",
+    "feature_not_enabled": "The Skills API isn't enabled for this organization, or `app_id` was passed and agent skills aren't enabled for the caller.",
+    "restricted_action": "The caller cannot use skills or cannot use this skill in their library.",
+    "skill_not_found": "The skill doesn't exist or the caller can't see it."
+  },
+  "rate_limit": {
+    "label": "Tier 3: 50+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "bot": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ]
+  }
+}
+

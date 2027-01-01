@@ -23,17 +23,17 @@
     "feature_not_enabled": "The Admin APIs feature is not enabled for this team.",
     "invalid_cursor": "Invalid cursor.",
     "not_an_admin": "This method is only accessible by org owners and admins.",
-    "team_not_found": "\\`team\\_id was not found."
+    "team_not_found": "`team_id` was not found."
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.teams:read",
-        "url": "https://docs.slack.dev/reference/scopes/admin.teams.read"
+        "url": "https://docs.slack.dev/reference/scopes/admin.teams.read.md"
       }
     ]
   }

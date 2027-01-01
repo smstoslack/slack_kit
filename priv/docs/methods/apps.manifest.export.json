@@ -5,19 +5,36 @@
       "required": true
     }
   },
-  "desc": "Export an app manifest from an existing app",
+  "desc": "Export an app manifest from an existing app. When called with a manager app token, this method can only export apps the manager app manages.",
   "errors": {
-    "app_not_eligible": "The specified app is not elgible for this API.",
-    "app_not_found": "The specified app was not found.",
-    "app_not_owned_by_manager_app": "The app is not owned by the manager app.",
+    "app_not_eligible": "The specified app is not eligible for this API.",
+    "app_not_found": "The specified app was not found or has been deleted.",
+    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app. A manager app can only access apps it manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager.",
     "failed_export": "Failed to export manifest for given app ID",
     "invalid_app_id": "The app ID passed is invalid.",
     "unknown_method": "This method does not exist."
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
-  "scopes": {}
+  "scopes": {
+    "bot": [
+      {
+        "name": "app_configurations:read",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.read.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "app_configurations:read",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.read.md"
+      },
+      {
+        "name": "app_configurations:read",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.read.md"
+      }
+    ]
+  }
 }
 

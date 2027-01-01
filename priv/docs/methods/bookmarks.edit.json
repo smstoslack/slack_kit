@@ -1,7 +1,7 @@
 {
   "args": {
     "bookmark_id": {
-      "desc": "Bookmark to update. Required for public channels.",
+      "desc": "Bookmark to update. Required for public channels. To rename a folder, pass its `bookmark_id` and a new `title`.",
       "required": false,
       "type": "string"
     },
@@ -16,12 +16,12 @@
       "type": "string"
     },
     "link": {
-      "desc": "Link to bookmark.",
+      "desc": "Link to bookmark. _Maximum length:_ `2048`",
       "required": false,
       "type": "string"
     },
     "title": {
-      "desc": "Title for the bookmark.",
+      "desc": "Title for the bookmark. _Maximum length:_ `256`. To rename a folder, pass its `bookmark_id` and a new `title`.",
       "required": false,
       "type": "string"
     }
@@ -33,28 +33,28 @@
     "invalid_emoji": "Invalid emoji, does not follow the pattern of a valid emoji name.",
     "invalid_link": "Invalid link, link should begin with either http:// or https://.",
     "not_found": "Bookmark cannot be found.",
-    "not_implemented": "bookmarking not available for the user.",
     "parent_with_link": "Parent bookmark should not have link.",
     "permission_denied": "No permission to perform this operation.",
+    "restricted_action": "Members from an external organization cannot edit workflow bookmarks in this channel.",
     "slack_connect_blocked_file_type": "Files with certain extensions are blocked from being uploaded in all Slack Connect communications",
     "slack_connect_clip_sharing_blocked": "Admin has disabled Clip sharing in Slack Connect channels",
     "slack_connect_file_upload_sharing_blocked": "Admin has disabled File uploads in all Slack Connect communications"
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "bookmarks:write",
-        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write"
+        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write.md"
       }
     ],
     "user": [
       {
         "name": "bookmarks:write",
-        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write"
+        "url": "https://docs.slack.dev/reference/scopes/bookmarks.write.md"
       }
     ]
   }

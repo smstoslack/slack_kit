@@ -22,6 +22,7 @@
   "desc": "Retrieve members of a conversation.",
   "errors": {
     "channel_not_found": "Value passed for `channel` was invalid.",
+    "external_channel_migrating": "The conversation is a Slack Connect channel that is being migrated to an Enterprise organization. Try again once the migration has finished.",
     "fetch_members_failed": "Failed to fetch members for the conversation.",
     "invalid_cursor": "Value passed for `cursor` was invalid.",
     "invalid_limit": "Value passed for `limit` was invalid.",
@@ -29,43 +30,43 @@
   },
   "rate_limit": {
     "label": "Tier 4: 100+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "channels:read",
-        "url": "https://docs.slack.dev/reference/scopes/channels.read"
+        "url": "https://docs.slack.dev/reference/scopes/channels.read.md"
       },
       {
         "name": "groups:read",
-        "url": "https://docs.slack.dev/reference/scopes/groups.read"
+        "url": "https://docs.slack.dev/reference/scopes/groups.read.md"
       },
       {
         "name": "im:read",
-        "url": "https://docs.slack.dev/reference/scopes/im.read"
+        "url": "https://docs.slack.dev/reference/scopes/im.read.md"
       },
       {
         "name": "mpim:read",
-        "url": "https://docs.slack.dev/reference/scopes/mpim.read"
+        "url": "https://docs.slack.dev/reference/scopes/mpim.read.md"
       }
     ],
     "user": [
       {
         "name": "channels:read",
-        "url": "https://docs.slack.dev/reference/scopes/channels.read"
+        "url": "https://docs.slack.dev/reference/scopes/channels.read.md"
       },
       {
         "name": "groups:read",
-        "url": "https://docs.slack.dev/reference/scopes/groups.read"
+        "url": "https://docs.slack.dev/reference/scopes/groups.read.md"
       },
       {
         "name": "im:read",
-        "url": "https://docs.slack.dev/reference/scopes/im.read"
+        "url": "https://docs.slack.dev/reference/scopes/im.read.md"
       },
       {
         "name": "mpim:read",
-        "url": "https://docs.slack.dev/reference/scopes/mpim.read"
+        "url": "https://docs.slack.dev/reference/scopes/mpim.read.md"
       }
     ]
   }

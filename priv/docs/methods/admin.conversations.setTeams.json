@@ -28,11 +28,13 @@
     "cannot_add_legacy_disconnected_channel_to_workspaces": "Cannot add legacy disconnected channel to workspaces",
     "cannot_move_local_channel": "This API cannot be used to move a local channel from one workspace to another.",
     "channel_cannot_be_unshared": "Channel cannot be unshared from this workspace.",
+    "channel_conversion_in_progress": "The channel has a conversion in progress, so its workspaces can't be changed yet. Try again later, and contact Slack support if the error persists.",
     "channel_not_found": "The channel wasn't found or isn't shared to this workspace.",
     "channel_type_not_supported": "The requested `channel_id` is not a supported type of channel.",
     "could_not_set_teams_for_channel": "The requested `channel_id` has not been shared with the target workspace.",
     "default_org_wide_channel": "Default org wide channel cannot be unshared from a workspace.",
     "externally_shared_or_disconnected_channel": "The channel is or was externally shared.",
+    "insufficient_permissions_to_share_channel": "The authenticated user isn't an org admin or owner and tried to add or remove an unlisted workspace that isn't visible to them. Ask an org admin or owner with permission to manage the channel to make this change.",
     "invalid_channel_id": "`channel_id` was invalid.",
     "invalid_target_team": "Target workspace is invalid.",
     "managed_channel_not_supported": "Cannot unshare a managed channel",
@@ -45,13 +47,13 @@
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write.md"
       }
     ]
   }

@@ -7,7 +7,7 @@
       "type": "string"
     },
     "user_id": {
-      "desc": "The ID of the user for the status update.",
+      "desc": "The ID of the user whose connection status is being updated.",
       "example": "U12345678",
       "required": true,
       "type": "string"
@@ -21,15 +21,8 @@
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
-  "scopes": {
-    "user": [
-      {
-        "name": "users:write",
-        "url": "https://docs.slack.dev/reference/scopes/users.write"
-      }
-    ]
-  }
+  "scopes": {}
 }
 

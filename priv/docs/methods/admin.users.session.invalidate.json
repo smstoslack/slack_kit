@@ -6,11 +6,6 @@
       "required": true,
       "type": "integer"
     },
-    "team_id": {
-      "desc": "ID of the workspace that the session belongs to.",
-      "example": "T1234",
-      "required": false
-    },
     "user_id": {
       "desc": "ID of the user that the session belongs to.",
       "example": "U12345",
@@ -25,18 +20,19 @@
     "not_an_admin": "This method must be called by an Org Owner or Admin.",
     "session_invalidation_failed": "There was an error invalidating the session.",
     "session_not_found": "The requested session wasn't found.",
+    "two_factor_recovery_frozen": "The caller recently recovered their account without two-factor authentication and can't revoke sessions yet. It's also returned if the recovery status can't be checked. Try again later.",
     "unknown_method": "This method is currently not available.",
     "user_not_found": "The requested user wasn't found."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.users:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.users.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.users.write.md"
       }
     ]
   }

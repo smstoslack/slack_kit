@@ -1,0 +1,47 @@
+{
+  "args": {
+    "primary_provider": {
+      "desc": "The connection to render. Its `icon_url` defaults to the app's own avatar when omitted.",
+      "required": true,
+      "type": "object"
+    },
+    "trigger_id": {
+      "desc": "The `trigger_id` from the `user_connection` event. Opens a new modal. When `primary_provider` has an `auth_url`, Slack may open it for the user immediately instead. _Minimum length:_ `1`. Pass either `trigger_id` or `user_id`:",
+      "required": false,
+      "type": "string"
+    },
+    "user_id": {
+      "desc": "The user whose auth modal to update. Required when `trigger_id` is omitted, and ignored when it is present. Pass either `trigger_id` or `user_id`:",
+      "example": "U12345678",
+      "required": false,
+      "type": "string"
+    }
+  },
+  "desc": "Opens or updates a standardized authentication modal for the calling app. Pass `trigger_id` to open a modal, or `user_id` to update the one already open for that user.",
+  "errors": {
+    "app_not_found": "The app was not found.",
+    "auth_modal_not_found": "This app had no auth modal open for the given user, most likely because they dismissed it, so nothing was updated. The reported connection status was still recorded; see `connection_status_recorded` or `connection_status_unchanged`.",
+    "auth_url_host_not_registered": "The provider's `auth_url` is on a host the app has not registered. Add the host to `features.user_connections.auth_hosts` in the app manifest; a registered host also covers its subdomains.",
+    "connection_status_out_of_date": "The `is_connected` value reported for the primary provider disagreed with Slack's record of this user's connection. Slack updated its record to match. Call `apps.user.connection.update` when a connection changes to keep them in sync.",
+    "connection_status_recorded": "No modal was updated, but Slack's record of this user's connection was changed to match the reported `is_connected` value.",
+    "connection_status_unchanged": "No modal was updated, and Slack's record of this user's connection already matched the reported `is_connected` value, so nothing was written.",
+    "disconnect_url_host_not_registered": "The provider's `disconnect_url` is on a host the app has not registered. Add the host to `features.user_connections.auth_hosts` in the app manifest; a registered host also covers its subdomains.",
+    "expired_trigger_id": "The **Connect** click behind this `trigger_id` is too old: about 3 seconds after the click, the user is told the app didn't respond. Answer the `user_connection` event within 3 seconds.",
+    "feature_not_enabled": "The standardized authentication modal is not available for this team, or for the user the modal would be shown to.",
+    "invalid_accessory_url": "An accessory overflow option has a URL with a disallowed scheme. Use HTTP or HTTPs.",
+    "invalid_auth_url": "The provider's `auth_url` is not a plain HTTPs URL on a valid domain. Credentials embedded in the authority (for example https://user:pass@example.com) are rejected, because they move the real destination host away from the one the URL appears to name. IP literals and control characters are also rejected. The one exception is `localhost` or `127.0.0.1` from an app that isn't distributed or listed in the Slack Marketplace, shown to one of the app's collaborators. The same URL shown to anyone else gets this error.",
+    "invalid_disconnect_url": "The provider's `disconnect_url` is not a plain HTTPs URL on a valid domain. Screened identically to `auth_url`: credentials embedded in the authority, IP literals and control characters are all rejected, because the Disconnect renders in Slack chrome under the app's name. The same localhost exception applies.",
+    "invalid_trigger": "The `trigger_id` is expired or invalid.",
+    "invalid_view": "The auth modal for this user exists but could not be updated. A user with no modal open returns ok with the auth\\_modal\\_not\\_found warning instead.",
+    "missing_target": "Neither trigger\\_id nor user\\_id was provided.",
+    "user_connections_not_enabled": "The app has not declared the `features.user_connections` capability in its manifest, so it cannot present the standardized connect modal.",
+    "user_not_found": "Value passed for `user_id` was invalid, or the user is not reachable by this token.",
+    "view_open_failed": "The modal view could not be opened. The `trigger_id` was valid but the view creation failed. ### Warnings A successful response can also include these warnings. They don't stop the call from succeeding, but they flag something your app might need to handle. Warning Description"
+  },
+  "rate_limit": {
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {}
+}
+

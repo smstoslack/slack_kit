@@ -1,14 +1,14 @@
 {
   "args": {
     "cells": {
-      "desc": "Cells to update.",
+      "desc": "Cells to update. _Minimum items:_ `1` _Maximum items:_ `100`",
       "example": "[{\"row_id\":\"Rec014K005UQJ\",\"column_id\":\"Col014K005UQJ\",\"user\":[\"U01284PCR98\", \"U0137181B5H\"]}]",
       "required": true,
       "type": "array"
     },
     "list_id": {
       "desc": "ID of the List to add or update cells.",
-      "example": "F01ABCDE2FG",
+      "example": "F0123ABC456",
       "required": true,
       "type": "string"
     }
@@ -35,6 +35,7 @@
     "list_not_found": "The List was not found.",
     "over_cell_fields_limit": "The supplied cell fields are over the cell field maximum.",
     "permission_denied": "The user does not have permission to perform this action.",
+    "restricted_action": "An admin restricted the caller from editing lists. Returned only for a list the caller can see.",
     "row_id_not_provided": "The `row_id` or `row_id_to_create` field must be provided.",
     "row_not_found": "The row was not found.",
     "team_not_found": "The team cannot be found.",
@@ -43,19 +44,19 @@
   },
   "rate_limit": {
     "label": "Tier 3: 50+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "lists:write",
-        "url": "https://docs.slack.dev/reference/scopes/lists.write"
+        "url": "https://docs.slack.dev/reference/scopes/lists.write.md"
       }
     ],
     "user": [
       {
         "name": "lists:write",
-        "url": "https://docs.slack.dev/reference/scopes/lists.write"
+        "url": "https://docs.slack.dev/reference/scopes/lists.write.md"
       }
     ]
   }

@@ -14,7 +14,7 @@
       "required": true
     },
     "restricted_subjects": {
-      "desc": "What kind of interactions are blocked by this barrier? For v1, we only support a list of all 3, eg `im, mpim, call`",
+      "desc": "What kind of interactions are blocked by this barrier? For v1, we only support a list of all 3, eg `im, mpim, call` _Acceptable values:_ `im` `mpim` `call`",
       "required": true,
       "type": "array"
     }
@@ -31,13 +31,13 @@
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.barriers:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.barriers.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.barriers.write.md"
       }
     ]
   }

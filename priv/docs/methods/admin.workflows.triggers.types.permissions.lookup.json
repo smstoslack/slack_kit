@@ -1,7 +1,7 @@
 {
   "args": {
     "trigger_type_ids": {
-      "desc": "The trigger type IDs for which to get the permissions.",
+      "desc": "The trigger type IDs for which to get the permissions. _Minimum items:_ `1` _Maximum items:_ `1000`",
       "example": "['FTT01', 'FTT02', 'FTT03']",
       "required": true,
       "type": "array"
@@ -9,18 +9,19 @@
   },
   "desc": "List the permissions for using each trigger type.",
   "errors": {
+    "one_or_more_trigger_type_ids_not_found": "One or more of the given IDs do not map to a valid trigger type",
     "restricted_action": "This actor does not have access to view the permissions on this resource",
     "trigger_type_id_not_found": "The given trigger type ID(s) do not map to valid trigger types"
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "client",
-        "url": "https://docs.slack.dev/reference/scopes/client"
+        "url": "https://docs.slack.dev/reference/scopes/client.md"
       }
     ]
   }

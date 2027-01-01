@@ -14,7 +14,8 @@
     "blocks": {
       "desc": "A JSON-based array of structured blocks, presented as a URL-encoded string. The usage of the `text` field changes depending on whether you're using `blocks`. The `text` field is not enforced as required when using `blocks` or `attachments`. However, we highly recommended that you include `text` to provide a fallback when using `blocks`, as described above. It is expected behavior that screen readers will default to the top-level `text` field of your post, and will not read the content of any interior `blocks` in the underlying structure of the message. do not include a top-level `text` field if the message has `blocks`, and allow Slack attempt to build it for you by appending content from supported `blocks` to be read by the screen reader.",
       "example": "[{\"type\": \"section\", \"text\": {\"type\": \"plain_text\", \"text\": \"Hello world\"}}]",
-      "required": false
+      "required": false,
+      "type": "string"
     },
     "channel": {
       "desc": "An encoded ID or channel name that represents a channel, private group, or IM channel to send the message to. See below for more details.",
@@ -30,12 +31,14 @@
     "icon_emoji": {
       "desc": "Emoji to use as the icon for this message. Overrides `icon_url`.",
       "example": ":chart_with_upwards_trend:",
-      "required": false
+      "required": false,
+      "type": "string"
     },
     "icon_url": {
       "desc": "URL to an image to use as the icon for this message.",
       "example": "http://lorempixel.com/48/48",
-      "required": false
+      "required": false,
+      "type": "string"
     },
     "link_names": {
       "desc": "Find and link user groups. No longer supports linking individual users; use syntax shown in Mentioning Users instead.",
@@ -52,7 +55,8 @@
     "metadata": {
       "desc": "JSON object with event\\_type and event\\_payload fields, presented as a URL-encoded string. You can also provide Work Object entity metadata using this parameter. Metadata you post to Slack is accessible to any app or user who is a member of that workspace.",
       "example": "{\"event_type\": \"task_created\", \"event_payload\": { \"id\": \"11223\", \"title\": \"Redesign Homepage\"}}",
-      "required": false
+      "required": false,
+      "type": "string"
     },
     "mrkdwn": {
       "default": "true",
@@ -64,7 +68,8 @@
     "parse": {
       "desc": "Change how messages are treated. See below. The behavior of `parse` is different for text formatted with `mrkdwn`. By default, or when `parse` is set to `none`, `mrkdwn` formatting is implemented. To ignore `mrkdwn` formatting, set `parse` to `full`.",
       "example": "full",
-      "required": false
+      "required": false,
+      "type": "string"
     },
     "reply_broadcast": {
       "desc": "Used in conjunction with `thread_ts` and indicates whether reply should be made visible to everyone in the channel or conversation. Defaults to `false`.",
@@ -75,11 +80,19 @@
     "text": {
       "desc": "How this field works and whether it is required depends on other fields you use in your API call. See below for more detail. The usage of the `text` field changes depending on whether you're using `blocks`. The `text` field is not enforced as required when using `blocks` or `attachments`. However, we highly recommended that you include `text` to provide a fallback when using `blocks`, as described above. It is expected behavior that screen readers will default to the top-level `text` field of your post, and will not read the content of any interior `blocks` in the underlying structure of the message. do not include a top-level `text` field if the message has `blocks`, and allow Slack attempt to build it for you by appending content from supported `blocks` to be read by the screen reader.",
       "example": "Hello world",
-      "required": false
+      "required": false,
+      "type": "string"
     },
     "thread_ts": {
       "desc": "Provide another message's `ts` value to make this message a reply. Avoid using a reply's `ts` value; use its parent instead.",
-      "required": false
+      "required": false,
+      "type": "string"
+    },
+    "unfurl_app_links": {
+      "desc": "Pass true to unfurl links from installed apps, or false to prevent app links from unfurling. When omitted, app links follow the `unfurl_links` setting.",
+      "example": "true",
+      "required": false,
+      "type": "boolean"
     },
     "unfurl_links": {
       "desc": "Pass true to enable unfurling of primarily text-based content. If you want to suppress link unfurls in messages containing Block Kit blocks, set `unfurl_links` and `unfurl_media` to false.",
@@ -96,11 +109,14 @@
     "username": {
       "desc": "Set your bot's user name.",
       "example": "My Bot",
-      "required": false
+      "required": false,
+      "type": "string"
     }
   },
   "desc": "Sends a message to a channel.",
   "errors": {
+    "agent_prompt_display_not_allowed": "`client_context.agent_prompt_display` may only be set by the Slack client when posting to the user's Slackbot DM.",
+    "app_access_restricted": "The user does not have permission to use this app.",
     "as_user_not_supported": "The `as_user` parameter does not function with workspace apps.",
     "attachment_payload_limit_exceeded": "Attachment payload size is too long.",
     "cannot_reply_to_message": "This message type cannot have thread replies.",
@@ -118,6 +134,7 @@
     "is_archived": "Channel has been archived.",
     "markdown_text_conflict": "Markdown text cannot be used in conjunction with `blocks` or `text` argument.",
     "message_limit_exceeded": "Members on this team are sending too many messages. For more details, see https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces.",
+    "message_truncated": "The `text` field of a message should have no more than 40,000 characters. We truncate really long messages.",
     "messages_tab_disabled": "Messages tab for the app is disabled.",
     "metadata_must_be_sent_from_app": "Message metadata can only be posted or updated using an app-level token.",
     "metadata_too_large": "Metadata exceeds size limit.",
@@ -125,12 +142,14 @@
     "msg_blocks_too_long": "Blocks submitted with this message are too long.",
     "no_text": "No message text provided.",
     "not_in_channel": "Cannot post user messages to a channel they are not in.",
+    "posting_to_channel_denied": "Files and images, including attachments with `image_url` or `thumb_url` and `image` blocks (such as GIFs), can't be posted to this channel. Remove them and try again.",
     "rate_limited": "Application has posted too many messages, read the Rate Limit documentation for more information.",
     "restricted_action": "A workspace preference prevents the authenticated user from posting.",
     "restricted_action_non_threadable_channel": "Cannot post thread replies into a non\\_threadable channel.",
     "restricted_action_read_only_channel": "Cannot post any message into a read-only channel.",
     "restricted_action_thread_locked": "Cannot post replies to a thread that has been locked by admins.",
     "restricted_action_thread_only_channel": "Cannot post top-level messages into a thread-only channel.",
+    "send_on_behalf_not_allowed": "Cannot send on behalf of the provided user.",
     "slack_connect_canvas_sharing_blocked": "Admin has disabled Canvas File sharing in all Slack Connect communications.",
     "slack_connect_file_link_sharing_blocked": "Admin has disabled Slack File sharing in all Slack Connect communications.",
     "slack_connect_lists_sharing_blocked": "Admin has disabled Lists sharing in all Slack Connect communications.",
@@ -140,19 +159,19 @@
   },
   "rate_limit": {
     "label": "Special rate limits apply.",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "bot": [
       {
         "name": "chat:write",
-        "url": "https://docs.slack.dev/reference/scopes/chat.write"
+        "url": "https://docs.slack.dev/reference/scopes/chat.write.md"
       }
     ],
     "user": [
       {
         "name": "chat:write",
-        "url": "https://docs.slack.dev/reference/scopes/chat.write"
+        "url": "https://docs.slack.dev/reference/scopes/chat.write.md"
       }
     ]
   }

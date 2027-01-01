@@ -6,7 +6,7 @@
       "type": "boolean"
     },
     "user_ids": {
-      "desc": "The list of up to 1,000 user IDs to wipe sessions for",
+      "desc": "The list of up to 1,000 user IDs to wipe sessions for _Minimum items:_ `1` _Maximum items:_ `1000`",
       "example": "[\"W12345678\", \"W98765432\"]",
       "required": true,
       "type": "array"
@@ -26,19 +26,20 @@
     "not_an_admin": "This method is only accessible by org/compliance team owners and admins",
     "restricted_action": "Restricted action.",
     "session_reset_not_allowed": "Only primary owner can reset primary owner's sessions",
+    "two_factor_recovery_frozen": "The caller recently recovered their account without two-factor authentication and can't reset sessions yet. It's also returned if the recovery status can't be checked. Try again later.",
     "unknown_method": "This method is currently not available",
     "user_not_found": "Error fetching user",
     "user_session_reset_failed": "There was an error starting the session reset. Try again."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.users:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.users.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.users.write.md"
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "args": {
     "channel_ids": {
-      "desc": "An array of channel IDs.",
+      "desc": "An array of channel IDs. _Minimum items:_ `1` _Maximum items:_ `100`",
       "required": true,
       "type": "array"
     }
@@ -10,17 +10,19 @@
   "errors": {
     "action_already_in_progress": "Another bulk action request is currently in progress",
     "no_valid_channels": "All input channels are invalid",
+    "not_an_admin": "This method is only accessible by org owners and Admins.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access.",
     "restricted_action": "User does not have permission to perform this action"
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write.md"
       }
     ]
   }

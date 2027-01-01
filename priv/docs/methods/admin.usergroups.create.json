@@ -1,0 +1,55 @@
+{
+  "args": {
+    "handle": {
+      "desc": "Optional handle used to mention the usergroup in channel, must be unique",
+      "required": false,
+      "type": "string"
+    },
+    "is_visible": {
+      "desc": "Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so `false` is rejected with `restricted_action`.",
+      "example": "true",
+      "required": false,
+      "type": "boolean"
+    },
+    "name": {
+      "desc": "Unique name for the usergroup",
+      "required": true,
+      "type": "string"
+    },
+    "purpose": {
+      "desc": "Optional purpose that describes what the usergroup is about",
+      "required": false,
+      "type": "string"
+    }
+  },
+  "desc": "Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.",
+  "errors": {
+    "bad_handle": "The handle specified is not valid. Handles must be lowercase, may only contain letters, numbers, periods, hyphens and underscores (no spaces, accented letters or other punctuation), and must start with a letter, number or hyphen.",
+    "description_too_long": "The purpose specified is longer than 140 characters.",
+    "empty_name": "The name specified is empty once invalid characters are removed.",
+    "feature_not_enabled": "The Admin APIs feature is not enabled for this workspace.",
+    "forbidden_handle": "The handle specified is not allowed (reserved handles such as `admins` or `owners` cannot be used).",
+    "forbidden_name": "The name specified is not allowed (reserved names such as `team admins` or `team owners` cannot be used).",
+    "handle_already_exists": "The handle specified is used by another usergroup or entity and cannot be created.",
+    "handle_too_long": "The handle specified is longer than 100 characters.",
+    "missing_subteam_name": "The name specified is empty.",
+    "name_already_exists": "The name specified is used by another usergroup and cannot be created.",
+    "name_too_long": "The name specified is longer than 100 characters.",
+    "not_an_admin": "This method is only accessible by admins and owners of an Enterprise+ workspace.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access.",
+    "restricted_action": "The calling user is not allowed to create usergroups, or tried to create a hidden usergroup on an Enterprise+ workspace."
+  },
+  "rate_limit": {
+    "label": "Tier 1: 1+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "admin.usergroups:write",
+        "url": "https://docs.slack.dev/reference/scopes/admin.usergroups.write.md"
+      }
+    ]
+  }
+}
+

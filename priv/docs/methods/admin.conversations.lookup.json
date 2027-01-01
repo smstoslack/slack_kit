@@ -33,17 +33,20 @@
   "errors": {
     "feature_not_enabled": "The feature is not enabled",
     "invalid_cursor": "Value passed for `cursor` was not valid or is no longer valid.",
-    "no_valid_teams": "The team\\_ids argument doesn't contain any valid teams"
+    "no_valid_teams": "The team\\_ids argument doesn't contain any valid teams",
+    "not_an_admin": "This method is only accessible by org owners and Admins.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access.",
+    "restricted_action": "The caller isn't an admin or owner of the workspace or organization."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:read",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.read"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.read.md"
       }
     ]
   }

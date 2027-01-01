@@ -1,0 +1,44 @@
+{
+  "args": {
+    "app_id": {
+      "desc": "The ID of the app to list collaborators for.",
+      "required": true,
+      "type": "string"
+    },
+    "cursor": {
+      "desc": "Set `cursor` to `next_cursor` returned by the previous call to list items in the next page",
+      "required": false,
+      "type": "string"
+    },
+    "limit": {
+      "default": "100",
+      "desc": "The maximum number of items to return. Must be between 1 - 1000 both inclusive.",
+      "required": false,
+      "type": "integer"
+    }
+  },
+  "desc": "List collaborators for a managed app",
+  "errors": {
+    "app_not_found": "The given app cannot be found.",
+    "app_not_owned_by_manager_app": "The specified app is not managed by the calling manager app.",
+    "cannot_list_collaborators": "Unable to list collaborators for this app.",
+    "invalid_cursor": "Value passed for `cursor` was not valid or is no longer valid."
+  },
+  "rate_limit": {
+    "label": "Tier 2: 20+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "user": [
+      {
+        "name": "app_configurations:read",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.read.md"
+      },
+      {
+        "name": "app_configurations:read",
+        "url": "https://docs.slack.dev/reference/scopes/app_configurations.read.md"
+      }
+    ]
+  }
+}
+

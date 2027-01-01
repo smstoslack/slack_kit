@@ -19,21 +19,22 @@
     "feature_not_enabled": "The Admin APIs feature is not enabled for this team.",
     "invalid_role_for_user": "The user cannot be made into an owner.",
     "not_an_admin": "This method can only be accessed by org owners and admins.",
-    "not_an_owner": "This method can only be accessed by org owners. The app's installing user must retain org owner status for this method to function.",
+    "not_an_enterprise": "The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access.",
     "not_supported": "This is not a supported action.",
+    "restricted_action": "`team_id` is not in the authed organization or workspace, or `user_id` is not in it.",
     "team_not_found": "`team_id` was not found.",
     "user_must_be_in_workspace": "This user must be a member of at least one workspace.",
     "user_not_found": "The requested user was not found."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.users:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.users.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.users.write.md"
       }
     ]
   }

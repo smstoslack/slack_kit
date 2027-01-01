@@ -1,0 +1,47 @@
+{
+  "args": {
+    "description": {
+      "desc": "What the skill set is for. Max 2,000 characters. Send an empty string to clear.",
+      "required": false,
+      "type": "string"
+    },
+    "display_name": {
+      "desc": "Human-readable label, 1 to 255 characters. Not unique.",
+      "required": false,
+      "type": "string"
+    },
+    "skill_set_id": {
+      "desc": "Skill set to change. _Minimum length:_ `1` _Maximum length:_ `255`",
+      "required": true,
+      "type": "string"
+    }
+  },
+  "desc": "Changes a Slackbot skill set's display name or description.",
+  "errors": {
+    "description_too_long": "`description` is longer than 2,000 characters.",
+    "display_name_required": "`display_name` is empty or blank.",
+    "display_name_too_long": "`display_name` is longer than 255 characters.",
+    "restricted_action": "The caller can't use skill sets or can't edit this skill set.",
+    "skill_set_not_found": "The skill set doesn't exist or the caller can't see it.",
+    "skill_set_update_failed": "The change couldn't be saved, for example because of a conflicting edit. Read the current skill set before retrying."
+  },
+  "rate_limit": {
+    "label": "Tier 3: 50+ per minute",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
+  },
+  "scopes": {
+    "bot": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ],
+    "user": [
+      {
+        "name": "skills:write",
+        "url": "https://docs.slack.dev/reference/scopes/skills.write.md"
+      }
+    ]
+  }
+}
+

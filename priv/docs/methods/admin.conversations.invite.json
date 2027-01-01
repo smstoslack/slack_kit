@@ -6,7 +6,7 @@
       "required": true
     },
     "user_ids": {
-      "desc": "The users to invite.",
+      "desc": "The users to invite. _Minimum items:_ `1` _Maximum items:_ `1000`",
       "example": "U1234,U2345,U3456",
       "required": true,
       "type": "array"
@@ -14,23 +14,24 @@
   },
   "desc": "Invite a user to a public or private channel.",
   "errors": {
-    "channel_not_found": "The value passed for `channel_id` was invalid.",
+    "channel_not_found": "The value passed for `channel_id` was invalid. It is also returned when the channel belongs to a workspace other than the token's workspace and isn't shared with it.",
     "channel_type_not_supported": "The provided `channel_id` was a DM, MPDM, or the 'general' channel.",
     "default_org_wide_channel": "Users may not be invited to the default org-wide channel.",
     "failed_for_some_users": "The method failed for a subset of the users passed.",
     "feature_not_enabled": "The token provided doesn't have access to this method.",
     "restricted_action": "A workspace preference prevents the authenticated user from inviting.",
+    "target_team_not_on_org": "The specified target\\_team is not part of the organization.",
     "user_must_be_admin": "The token provided must be associated with an Org Admin or Owner."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.conversations:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.conversations.write.md"
       }
     ]
   }

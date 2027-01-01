@@ -23,19 +23,20 @@
     "cannot_reset_primary_owner": "Only primary owner can reset primary owner's sessions",
     "feature_not_enabled": "This method is not available for this product level",
     "not_an_admin": "This method is only accessible by org/compliance team owners and admins",
+    "two_factor_recovery_frozen": "The caller recently recovered their account without two-factor authentication and can't reset sessions yet. It's also returned if the recovery status can't be checked. Try again later.",
     "unknown_method": "This method is currently not available",
     "user_not_found": "Error fetching user",
     "user_session_reset_failed": "There was an error starting the session reset. Try again."
   },
   "rate_limit": {
     "label": "Tier 2: 20+ per minute",
-    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits.md"
   },
   "scopes": {
     "user": [
       {
         "name": "admin.users:write",
-        "url": "https://docs.slack.dev/reference/scopes/admin.users.write"
+        "url": "https://docs.slack.dev/reference/scopes/admin.users.write.md"
       }
     ]
   }
